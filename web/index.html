@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>MeshPeek</title>
+<meta name="claude:search" content="MeshPeek to przeglądarka plików do druku 3D: STL, 3MF i SVG. Wrzucasz pliki (także w ZIP), widzisz miniatury, obracasz model na złotym stole drukarki i sprawdzasz wymiary, objętość oraz kolory. Pliki zostają w pamięci przeglądarki. Podgląd STL, STL viewer, 3MF viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="ikona-192.png">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="app">
+  <nav class="places" aria-label="Miejsca" data-only="desktop">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24h24M7 19h18M10 14h12M13 9h6" /></svg>MeshPeek</div>
+    <div id="places"></div>
+  </nav>
+
+  <main class="library">
+    <header class="bar">
+      <div class="brand" data-only="web"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24h24M7 19h18M10 14h12M13 9h6" /></svg>MeshPeek</div>
+      <div class="address" data-only="desktop">
+        <button id="up" class="icon" title="Folder wyżej" aria-label="Folder wyżej"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        <input id="path" spellcheck="false" autocomplete="off" aria-label="Ścieżka folderu">
+        <button id="pin" class="icon" aria-pressed="false" title="Przypnij ten folder" aria-label="Przypnij ten folder"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg></button>
+      </div>
+      <div class="web-actions" data-only="web">
+        <claude-share></claude-share>
+        <label class="primary" for="pick">Dodaj pliki</label>
+        <input id="pick" type="file" multiple class="sr">
+      </div>
+      <input id="search" type="search" placeholder="Szukaj po nazwie" aria-label="Szukaj po nazwie" autocomplete="off">
+      <div class="filters">
+        <div class="seg" id="types" role="group" aria-label="Rodzaj pliku">
+          <button data-t="">Wszystkie</button><button data-t="stl">STL</button><button data-t="3mf">3MF</button><button data-t="svg">SVG</button>
+        </div>
+        <label class="check" data-only="desktop"><input type="checkbox" id="sub"> z podfolderami</label>
+        <select id="sort" aria-label="Kolejność">
+          <option value="name">Nazwa</option><option value="time">Najnowsze</option><option value="size">Największe</option>
+        </select>
+      </div>
+    </header>
+    <div class="scroll" id="scroll">
+      <div id="folders"></div>
+      <div id="grid" role="listbox" aria-label="Pliki"></div>
+      <div id="empty" hidden></div>
+    </div>
+    <footer id="foot"></footer>
+  </main>
+
+  <section class="stage" id="stage" aria-label="Podgląd">
+    <div class="flat" hidden><img alt=""></div>
+    <div class="top">
+      <button id="back" class="icon" title="Wróć do plików" aria-label="Wróć do plików"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="title"><h1 id="name"></h1><p id="dims"></p></div>
+      <button id="max" class="icon" title="Duży podgląd (spacja)" aria-label="Duży podgląd"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="bottom" id="bottom">
+      <div class="tools">
+        <div class="seg only3d" id="views" role="group" aria-label="Widok">
+          <button data-v="skos">Skos</button><button data-v="przod">Przód</button><button data-v="bok">Bok</button><button data-v="gora">Góra</button><button data-v="spod">Spód</button>
+        </div>
+        <button id="fit" class="onlyflat">Dopasuj</button>
+        <button id="spin" class="only3d" aria-pressed="false">Obracaj</button>
+        <button id="wire" class="only3d" aria-pressed="false">Trójkąty</button>
+        <button id="info" aria-expanded="false" aria-controls="details">Szczegóły</button>
+      </div>
+      <div class="spools only3d" id="spools" role="radiogroup" aria-label="Kolor filamentu"></div>
+    </div>
+    <div id="details" hidden></div>
+  </section>
+</div>
+<div id="drop" hidden>Upuść, żeby zerknąć</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="ask"><p></p><form method="dialog"><button value="no">Zostaw</button><button value="yes" class="danger">Usuń</button></form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
