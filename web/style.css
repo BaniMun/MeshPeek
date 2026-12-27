@@ -31,7 +31,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .sr:focus-visible{outline:none}
 [aria-pressed=true],[aria-pressed=true]:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--ink)}
-.brand svg{width:30px;height:30px;stroke:var(--accent);stroke-width:3.4}.brand span{color:var(--accent)}
+.brand svg{width:41px;height:34px;stroke:none;flex:none}.brand span{color:var(--accent)}
 .seg{display:flex;border:1px solid var(--line);border-radius:3px}.seg button{border:0;border-radius:2px;min-height:calc(var(--ctl) - 2px);padding:0 11px}
 
 .app{height:100dvh;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.35fr)}

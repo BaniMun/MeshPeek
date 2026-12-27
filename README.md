@@ -1,3 +1,5 @@
+<img src="obrazki/logo.svg" alt="" width="96">
+
 # MeshPeek
 
 Podgląd plików do druku 3D: **STL, 3MF i SVG**. Widzisz, co jest w pliku, bez otwierania slicera.
