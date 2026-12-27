@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>MeshPeek</title>
-<meta name="claude:search" content="MeshPeek to przeglądarka plików do druku 3D: STL, 3MF i SVG. Wrzucasz pliki (także w ZIP), widzisz miniatury, obracasz model na złotym stole drukarki i sprawdzasz wymiary, objętość oraz kolory. Pliki zostają w pamięci przeglądarki. Podgląd STL, STL viewer, 3MF viewer.">
+<meta name="claude:search" content="MeshPeek to przeglądarka plików do druku 3D: STL, 3MF i SVG. Wrzucasz pliki (także w ZIP), widzisz miniatury, obracasz model na stole drukarki i sprawdzasz wymiary, objętość oraz kolory. Pliki zostają w pamięci przeglądarki. Czarno-pomarańczowy wygląd Forged In Layers. Podgląd STL, STL viewer, 3MF viewer.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0a0f">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="ikona-192.png">
 <link rel="apple-touch-icon" href="ikona-192.png">
@@ -14,13 +15,14 @@
 <body>
 <div class="app">
   <nav class="places" aria-label="Miejsca" data-only="desktop">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24h24M7 19h18M10 14h12M13 9h6" /></svg>MeshPeek</div>
+    <div class="brand"><img src="logo.png" alt="Forged In Layers"><b>MESH<span>PEEK</span></b></div>
     <div id="places"></div>
+    <div class="end"><button class="look"></button><a class="by" href="https://forgedinlayers.beastland-prints.workers.dev/" target="_blank" rel="noopener">FORGED<span>IN</span>LAYERS</a></div>
   </nav>
 
   <main class="library">
     <header class="bar">
-      <div class="brand" data-only="web"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24h24M7 19h18M10 14h12M13 9h6" /></svg>MeshPeek</div>
+      <div class="brand" data-only="web"><img src="logo.png" alt="Forged In Layers"><b>MESH<span>PEEK</span></b></div>
       <div class="address" data-only="desktop">
         <button id="up" class="icon" title="Folder wyżej" aria-label="Folder wyżej"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
         <input id="path" spellcheck="false" autocomplete="off" aria-label="Ścieżka folderu">
@@ -28,6 +30,7 @@
       </div>
       <div class="web-actions" data-only="web">
         <claude-share></claude-share>
+        <button class="look"></button>
         <label class="primary" for="pick">Dodaj pliki</label>
         <input id="pick" type="file" multiple class="sr">
       </div>

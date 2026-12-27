@@ -108,8 +108,8 @@ const cores = navigator.hardwareConcurrency || 2;
 const painters = new Crew(desktop ? Math.max(1, Math.min(4, cores - 2)) : 1), loader = new Crew(1);
 
 /* ---------- stan ---------- */
-const SPOOLS = [['Czarny', '#2B2F33'], ['Szary', '#9AA1A6'], ['Biały', '#F1F1ED'], ['Czerwony', '#D2342B'], ['Pomarańczowy', '#F07A1A'], ['Żółty', '#F5C518'], ['Zielony', '#2F9E57'], ['Turkusowy', '#18A7A7'], ['Niebieski', '#2B5BD7'], ['Fioletowy', '#7A4BC8'], ['Różowy', '#E86A9A']];
-const prefs = { color: '#2B5BD7', sort: 'name', type: '', sub: false, dir: '', pins: [], details: false };
+const SPOOLS = [['Czarny', '#44474D'], ['Szary', '#9AA1A6'], ['Biały', '#F1F1ED'], ['Czerwony', '#D2342B'], ['Pomarańczowy', '#FF6B2B'], ['Żółty', '#F5C518'], ['Zielony', '#2F9E57'], ['Turkusowy', '#18A7A7'], ['Niebieski', '#2B5BD7'], ['Fioletowy', '#7A4BC8'], ['Różowy', '#E86A9A']];
+const prefs = { color: '#FF6B2B', look: 'dark', v: 2, sort: 'name', type: '', sub: false, dir: '', pins: [], details: false };
 const save = () => store.prefs(prefs);
 let files = [], folders = [], shown = [], current = null, parent = null, more = false, model = null, places = [], drives = [], token = 0;
 const viewer = new Viewer($('stage'));
@@ -187,6 +187,7 @@ function foot() {
     if (!store.lasting) kids[0].textContent += '. Ta przeglądarka nie pozwala ich zapisać, znikną po zamknięciu.';
     const b = el('button', { textContent: 'Usuń wszystkie' }); b.onclick = removeAll; kids.push(b);
   }
+  if (!desktop && !files.length) kids.push(document.querySelector('.places .by').cloneNode(true));
   $('foot').replaceChildren(...kids);
 }
 
@@ -327,6 +328,15 @@ addEventListener('keydown', e => {
   clearTimeout(open.t); current = shown[n]; mark(); open.t = setTimeout(() => open(shown[n]), 90);
 }, true);
 
+/* ---------- jasny i ciemny wygląd ---------- */
+function look() {
+  const light = prefs.look === 'light';
+  root.dataset.look = light ? 'light' : 'dark';
+  for (const b of document.querySelectorAll('.look')) b.textContent = light ? 'Ciemny' : 'Jasny';
+}
+for (const b of document.querySelectorAll('.look')) b.onclick = () => { prefs.look = prefs.look === 'light' ? 'dark' : 'light'; look(); save(); };
+if (desktop) document.querySelector('.places .by').onclick = e => { e.preventDefault(); store.act('site', { path: '' }); };
+
 /* ---------- filtry ---------- */
 $('search').oninput = render;
 $('types').onclick = e => { if (e.target.dataset.t !== undefined) { prefs.type = e.target.dataset.t; save(); render(); } };
@@ -429,10 +439,13 @@ function sample(move) {
 /* ---------- start ---------- */
 (async () => {
   const s = await store.init();
-  Object.assign(prefs, s.prefs || {});
+  const old = s.prefs || {};
+  if (!old.v) delete old.color; // wersja 1 miała niebieski na start
+  Object.assign(prefs, old, { v: 2 });
+  look();
   if (!Array.isArray(prefs.pins)) prefs.pins = [];
   $('sort').value = prefs.sort; $('sub').checked = prefs.sub; $('details').hidden = !prefs.details;
-  setColor(SPOOLS.some(x => x[1] === prefs.color) ? prefs.color : '#2B5BD7');
+  setColor(SPOOLS.some(x => x[1] === prefs.color) ? prefs.color : '#FF6B2B');
   if (desktop) {
     new EventSource('api/live'); // dzięki temu program wie, że okno jeszcze żyje
     places = s.places; drives = s.drives;

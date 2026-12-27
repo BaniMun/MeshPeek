@@ -7,7 +7,7 @@ const VIEWS = { skos: [.52, -.70, .49], przod: [0, -1, .02], bok: [1, 0, .02], g
 export class Viewer {
   constructor(host) {
     this.host = host;
-    this.color = '#2B5BD7'; this.useFile = true; this.wire = false; this.spin = false;
+    this.color = '#FF6B2B'; this.useFile = true; this.wire = false; this.spin = false;
     this.flat = host.querySelector('.flat');
     this.initFlat();
     try { this.init3d(); } catch { this.broken = true; }
@@ -23,7 +23,7 @@ export class Viewer {
     this.scene = new T.Scene();
     this.cam = new T.PerspectiveCamera(32, 1, .1, 1000);
     this.cam.up.set(0, 0, 1);
-    this.scene.add(new T.HemisphereLight(0xffffff, 0x8a7a5c, 1.5));
+    this.scene.add(new T.HemisphereLight(0xffffff, 0x4a3a34, 1.35));
     this.sun = new T.DirectionalLight(0xffffff, 2.4);
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.radius = 4;
     this.fill = new T.DirectionalLight(0xffffff, .55);
@@ -66,7 +66,7 @@ export class Viewer {
     const lines = [];
     for (let i = 0; i <= n; i++) { const v = i * step - B / 2; lines.push(v, -B / 2, 0, v, B / 2, 0, -B / 2, v, 0, B / 2, v, 0); }
     const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(lines, 3));
-    const grid = new T.LineSegments(lg, new T.LineBasicMaterial({ color: 0x3a2a08, transparent: true, opacity: .26 }));
+    const grid = new T.LineSegments(lg, new T.LineBasicMaterial({ color: 0xff6b2b, transparent: true, opacity: .42 }));
     grid.position.z = -R * .001;
     this.bed.add(plate, grid);
     this.scene.add(this.bed);
@@ -211,7 +211,7 @@ export class Viewer {
   }
 }
 
-// złota, lekko ziarnista płyta PEI
+// czarna, lekko ziarnista płyta z pomarańczową siatką, jak tło na stronie Forged In Layers
 function plateTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const x = c.getContext('2d'), d = x.createImageData(512, 512);
@@ -219,7 +219,7 @@ function plateTexture() {
   for (let i = 0; i < d.data.length; i += 4) {
     s = (s * 16807) % 2147483647;
     const n = (s / 2147483647 - .5) * 30;
-    d.data[i] = 201 + n; d.data[i + 1] = 158 + n; d.data[i + 2] = 74 + n * .8; d.data[i + 3] = 255;
+    d.data[i] = 46 + n * .5; d.data[i + 1] = 44 + n * .5; d.data[i + 2] = 54 + n * .5; d.data[i + 3] = 255;
   }
   x.putImageData(d, 0, 0);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;

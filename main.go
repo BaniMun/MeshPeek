@@ -28,6 +28,7 @@ import (
 var webFS embed.FS
 
 const maxFiles = 5000
+const siteURL = "https://forgedinlayers.beastland-prints.workers.dev/"
 
 type place struct {
 	Name string `json:"name"`
@@ -351,7 +352,9 @@ func apiDo(w http.ResponseWriter, r *http.Request) {
 		bad(w, "Złe polecenie.")
 		return
 	}
-	if _, ok := wanted(w, q.Path); !ok {
+	if q.What == "site" { // stały adres, nic z zewnątrz
+		q.Path = siteURL
+	} else if _, ok := wanted(w, q.Path); !ok {
 		return
 	}
 	if err := act(q.What, q.Path); err != nil {

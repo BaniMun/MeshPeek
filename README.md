@@ -1,6 +1,7 @@
 # MeshPeek
 
 Podgląd plików do druku 3D: **STL, 3MF i SVG**. Widzisz, co jest w pliku, bez otwierania slicera.
+Narzędzie od [Forged In Layers](https://forgedinlayers.beastland-prints.workers.dev/).
 
 - **Windows 11:** pobierz `MeshPeek.exe` z [Releases](https://github.com/BaniMun/MeshPeek/releases/latest). Jeden plik, bez instalacji.
 - **iPhone, iPad i reszta:** otwórz [banimun.github.io/MeshPeek](https://banimun.github.io/MeshPeek/). Pliki zostają w pamięci przeglądarki i nigdzie nie są wysyłane.
@@ -16,7 +17,7 @@ Podgląd plików do druku 3D: **STL, 3MF i SVG**. Widzisz, co jest w pliku, bez 
 - SVG: rozmiar w milimetrach i ostrzeżenie, gdy napisy nie są zamienione na krzywe.
 - Na telefonie i tablecie można wrzucić od razu cały ZIP z modelami.
 
-Klawisze: strzałki przełączają pliki, spacja powiększa podgląd, Esc wraca.
+Ciemny i jasny wygląd. Klawisze: strzałki przełączają pliki, spacja powiększa podgląd, Esc wraca.
 
 <img src="obrazki/telefon.png" alt="MeshPeek na telefonie" width="520">
 
@@ -39,7 +40,7 @@ Każdy tag `v…` sam buduje program i dokłada go do Releases, a zmiana w `web/
 
 - `web/` to cała aplikacja: `engine.js` czyta pliki i rysuje miniatury, `viewer.js` pokazuje model, `app.js` to lista i przyciski.
 - `main.go` i `okno_windows.go` to okno programu i dostęp do dysku.
-- `third_party/` to [go-webview2](https://github.com/jchv/go-webview2) (MIT, z poprawkami ładowania i obsługi błędów) oraz [golang.org/x/sys](https://github.com/golang/sys) (BSD). W `web/vendor/` są [three.js](https://threejs.org) (MIT) i krój [Barlow](https://github.com/jpt/barlow) (OFL).
+- `third_party/` to [go-webview2](https://github.com/jchv/go-webview2) (MIT, z poprawkami ładowania i obsługi błędów) oraz [golang.org/x/sys](https://github.com/golang/sys) (BSD). W `web/vendor/` są [three.js](https://threejs.org) (MIT) i krój [Inter](https://rsms.me/inter/) (OFL).
 
 ## In English
 

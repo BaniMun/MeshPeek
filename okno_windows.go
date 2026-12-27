@@ -112,6 +112,8 @@ func act(what, path string) error {
 		c := exec.Command("rundll32.exe")
 		c.SysProcAttr = &syscall.SysProcAttr{CmdLine: `rundll32.exe shell32.dll,OpenAs_RunDLL ` + path}
 		return c.Start()
+	case "site":
+		return shell("open", path)
 	case "reveal":
 		c := exec.Command("explorer.exe")
 		c.SysProcAttr = &syscall.SysProcAttr{CmdLine: `explorer.exe /select,"` + path + `"`}
