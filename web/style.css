@@ -1,11 +1,11 @@
 /* Wygląd ze strony Forged In Layers: czerń, pomarańcz, Inter, cienkie ramki.
    --accent to kolor marki, --f to kolor wybranego filamentu. */
-@font-face{font-family:Inter;font-weight:400;src:url(vendor/inter-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
-@font-face{font-family:Inter;font-weight:400;src:url(vendor/inter-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+00D7}
-@font-face{font-family:Inter;font-weight:600;src:url(vendor/inter-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
-@font-face{font-family:Inter;font-weight:600;src:url(vendor/inter-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+00D7}
-@font-face{font-family:Inter;font-weight:700;src:url(vendor/inter-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
-@font-face{font-family:Inter;font-weight:700;src:url(vendor/inter-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+00D7}
+@font-face{font-display:swap;font-family:Inter;font-weight:400;src:url(vendor/inter-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-display:swap;font-family:Inter;font-weight:400;src:url(vendor/inter-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+00D7}
+@font-face{font-display:swap;font-family:Inter;font-weight:600;src:url(vendor/inter-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-display:swap;font-family:Inter;font-weight:600;src:url(vendor/inter-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+00D7}
+@font-face{font-display:swap;font-family:Inter;font-weight:700;src:url(vendor/inter-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-display:swap;font-family:Inter;font-weight:700;src:url(vendor/inter-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+00D7}
 :root{color-scheme:dark;--accent:#ff6b2b;--accent2:#ff9a5c;--f:#ff6b2b;--ctl:34px;
   --bg:#0a0a0f;--side:#111118;--tile:#1d1d26;--ink:#fff;--text:#e8e8f0;--soft:#9292ae;--line:#2a2a3a}
 :root[data-look=light]{color-scheme:light;--accent2:#e55a1f;--bg:#f0f0f0;--side:#fff;--tile:#e2e2e4;--ink:#000;--text:#1a1a2e;--soft:#555566;--line:#d0d0d0}
