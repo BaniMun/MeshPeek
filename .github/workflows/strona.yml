@@ -13,7 +13,20 @@ concurrency:
   group: strona
   cancel-in-progress: true
 jobs:
+  sprawdz: # dopóki Pages są wyłączone, nie ma czego wystawiać
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.p.outputs.pages }}
+    steps:
+      - id: p
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then echo "pages=tak" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Włącz Pages: Settings, Pages, Source: GitHub Actions"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
   strona:
+    needs: sprawdz
+    if: needs.sprawdz.outputs.pages == 'tak'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
