@@ -31,7 +31,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .sr:focus-visible{outline:none}
 [aria-pressed=true],[aria-pressed=true]:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--ink)}
-.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 18px rgb(255 107 43/.45)}.brand span{color:var(--accent)}
+.brand svg{width:30px;height:30px;stroke:var(--accent);stroke-width:3.4}.brand span{color:var(--accent)}
 .seg{display:flex;border:1px solid var(--line);border-radius:3px}.seg button{border:0;border-radius:2px;min-height:calc(var(--ctl) - 2px);padding:0 11px}
 
 .app{height:100dvh;display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.35fr)}
@@ -51,8 +51,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .web-actions{display:flex;gap:8px;align-items:center;justify-self:end}
 html:not([data-desktop]) .bar{grid-template-columns:auto 1fr}
 html:not([data-desktop]) #search{grid-column:1/-1}
-.filters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filters select{margin-left:auto;padding:0 4px 0 8px}.filters .seg button{padding:0 9px}
+.filters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
+.filters select{margin-left:auto;padding:0 4px 0 8px}.filters .seg button{padding:0 8px}
 .check{font-size:14px;display:flex;gap:6px;align-items:center;white-space:nowrap}.check input{width:18px;height:18px;accent-color:var(--accent)}
 
 .scroll{overflow-y:auto;padding:4px 14px 20px;-webkit-overflow-scrolling:touch}
