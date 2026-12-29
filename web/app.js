@@ -441,6 +441,19 @@ function idle() {
   $('msg').replaceChildren(el('span', { textContent: 'Kliknij plik, żeby na niego zerknąć.\nSpacja powiększa, strzałki przeskakują dalej.' }), b);
 }
 
+/* ---------- strona sama się odświeża, gdy wyjdzie nowa wersja ---------- */
+const VERSION = document.querySelector('meta[name=wersja]')?.content;
+async function refresh() {
+  if (!VERSION || (!store.lasting && files.length)) return;
+  try {
+    const v = (await (await fetch('wersja.txt?' + Date.now(), { cache: 'no-store' })).text()).trim();
+    if (!/^[0-9a-f]{7,40}$/.test(v) || v === VERSION || sessionStorage.getItem('wersja') === v) return;
+    sessionStorage.setItem('wersja', v); // tylko jedna próba na wersję
+    location.replace(location.pathname + '?v=' + v);
+  } catch { /* bez internetu działamy dalej */ }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !body.classList.contains('open')) refresh(); });
+
 /* ---------- start ---------- */
 (async () => {
   const s = await store.init();
@@ -458,4 +471,5 @@ function idle() {
     if (s.open) { await go(s.dir); const f = files.find(x => x.path.toLowerCase() === s.open.toLowerCase()); if (f) { open(f); document.querySelector('#grid [aria-selected=true]')?.scrollIntoView({ block: 'center' }); } }
     else { await go(prefs.dir || places[0]?.path || '', false); if (!prefs.dir && places[0]) await go(places[0].path); }
   } else { await reload(); if (files.length && innerWidth > 720) open(shown[0], false); else idle(); }
+  if (!desktop) refresh();
 })().catch(e => ($('msg').textContent = e.message));

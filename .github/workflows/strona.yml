@@ -3,7 +3,7 @@ name: Strona
 on:
   push:
     branches: [main]
-    paths: ["web/**", "**.go", "**.syso", "go.mod", "third_party/**", ".github/workflows/strona.yml"]
+    paths: ["web/**", "**.go", "**.syso", "go.mod", "third_party/**", "stempel.sh", ".github/workflows/strona.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +42,7 @@ jobs:
           node --test tests/silnik.test.mjs
           ./zbuduj.sh "$RUNNER_TEMP/MeshPeek.exe"   # najpierw poza web/, bo web/ trafia do środka programu
           mv "$RUNNER_TEMP/MeshPeek.exe" web/
+          ./stempel.sh web "${GITHUB_SHA::10}"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
