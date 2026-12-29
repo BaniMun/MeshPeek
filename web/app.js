@@ -169,6 +169,10 @@ function render() {
   empty(s.length || prefs.type);
   foot();
 }
+// program na Windows: zawsze najnowsze wydanie z GitHuba
+const EXE = 'https://github.com/BaniMun/MeshPeek/releases/latest/download/MeshPeek.exe';
+const getExe = text => el('a', { className: 'get', href: EXE, target: '_blank', rel: 'noopener', textContent: text });
+const onWindows = /Windows/.test(navigator.userAgent);
 function empty(filtered) {
   const e = $('empty'); e.hidden = shown.length > 0 || (folders.length > 0 && !files.length && !filtered);
   if (e.hidden) return;
@@ -177,7 +181,8 @@ function empty(filtered) {
   else {
     const l = el('label', { className: 'primary', htmlFor: 'pick', textContent: 'Wybierz pliki' }), b = el('button', { textContent: 'Pokaż przykład' });
     b.onclick = () => sample(true);
-    e.replaceChildren(el('h2', { textContent: 'Wrzuć pliki STL, 3MF albo SVG' }), el('p', { textContent: 'Może być też ZIP z modelami. Pliki zostają w tej przeglądarce i nigdzie nie są wysyłane.' }), l, ' ', b);
+    e.replaceChildren(el('h2', { textContent: 'Wrzuć pliki STL, 3MF albo SVG' }), el('p', { textContent: 'Może być też ZIP z modelami. Pliki zostają w tej przeglądarce i nigdzie nie są wysyłane.' }), l, ' ', b,
+      el('p', { className: 'win' }, 'Masz Windows 11? ', getExe('Pobierz program (.exe)')));
   }
 }
 function foot() {
@@ -185,7 +190,7 @@ function foot() {
   const kids = [el('span', { textContent: more ? `Pokazuję pierwsze ${files.length.toLocaleString('pl-PL')} plików. Wejdź głębiej, żeby zobaczyć resztę.` : files.length ? `${t}, ${bytes(sum)}` : '' })];
   if (!desktop && files.length) {
     if (!store.lasting) kids[0].textContent += '. Ta przeglądarka nie pozwala ich zapisać, znikną po zamknięciu.';
-    const b = el('button', { textContent: 'Usuń wszystkie' }); b.onclick = removeAll; kids.push(b);
+    const b = el('button', { textContent: 'Usuń wszystkie' }); b.onclick = removeAll; if (onWindows) kids.push(getExe('Pobierz na Windows')); kids.push(b);
   }
   if (!desktop && !files.length) kids.push(document.querySelector('.places .by').cloneNode(true));
   $('foot').replaceChildren(...kids);

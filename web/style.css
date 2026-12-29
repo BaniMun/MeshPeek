@@ -77,6 +77,8 @@ html:not([data-desktop]) #search{grid-column:1/-1}
 #empty h2{color:var(--ink);font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:0 0 8px;text-wrap:balance}#empty p{margin:0 0 18px;color:var(--soft)}
 footer{padding:8px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:40px}
 footer button{min-height:32px;font-size:13px}
+.get{color:var(--accent);font-weight:600;text-underline-offset:3px}.get:hover{color:var(--accent2)}
+#empty .win{margin:26px 0 0;font-size:14px}#empty .win .get{display:inline-block;padding:6px 0}
 .by{font-size:13px;font-weight:600;letter-spacing:-.02em;color:var(--soft);text-decoration:none}.by span{color:var(--accent)}.by:hover{color:var(--ink)}
 .places .end .look{width:auto;border:1px solid var(--line);padding:0 12px;font-weight:600}
 .end{margin-top:auto;display:grid;gap:12px;justify-items:start;padding:0 8px}
