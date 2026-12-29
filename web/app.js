@@ -1,5 +1,6 @@
 import { Viewer } from './viewer.js';
-import { readZip, measure } from './engine.js';
+import { readZip } from './engine.js';
+import { randomSample } from './samples.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement, body = document.body;
 const desktop = root.hasAttribute('data-desktop');
@@ -169,8 +170,8 @@ function render() {
   empty(s.length || prefs.type);
   foot();
 }
-// program na Windows: zawsze najnowsze wydanie z GitHuba
-const EXE = 'https://github.com/BaniMun/MeshPeek/releases/latest/download/MeshPeek.exe';
+// program na Windows: automat od strony buduje go i kładzie obok niej
+const EXE = 'https://banimun.github.io/MeshPeek/MeshPeek.exe';
 const getExe = text => el('a', { className: 'get', href: EXE, target: '_blank', rel: 'noopener', textContent: text });
 const onWindows = /Windows/.test(navigator.userAgent);
 function empty(filtered) {
@@ -182,7 +183,7 @@ function empty(filtered) {
     const l = el('label', { className: 'primary', htmlFor: 'pick', textContent: 'Wybierz pliki' }), b = el('button', { textContent: 'Pokaż przykład' });
     b.onclick = () => sample(true);
     e.replaceChildren(el('h2', { textContent: 'Wrzuć pliki STL, 3MF albo SVG' }), el('p', { textContent: 'Może być też ZIP z modelami. Pliki zostają w tej przeglądarce i nigdzie nie są wysyłane.' }), l, ' ', b,
-      el('p', { className: 'win' }, 'Masz Windows 11? ', getExe('Pobierz program (.exe)')));
+      el('p', { className: 'win' }, 'Masz Windows 11? ', getExe('Pobierz program (.exe)'), el('br'), 'Gdy Windows ostrzeże, kliknij „Więcej informacji”, potem „Uruchom mimo to”.'));
   }
 }
 function foot() {
@@ -231,7 +232,7 @@ async function open(f, move = true) {
   } catch (e) { if (e && me === token) { viewer.clear(); $('msg').textContent = e.message; } }
   finally { clearTimeout(wait); }
 }
-function ready(m, f) { model = m; details(m, f); pad(); }
+function ready(m, f) { model = m; $('next').hidden = !f.sample; details(m, f); pad(); }
 
 const MM = { mm: 1, cm: 10, in: 25.4, pt: 25.4 / 72, pc: 25.4 / 6, px: 25.4 / 96, '': 25.4 / 96, q: .25, m: 1000 };
 async function openSvg(f, me) {
@@ -302,6 +303,7 @@ $('spools').append(file, ...SPOOLS.map(([n, c]) => { const b = el('button', { ti
 function setColor(c) { prefs.color = c; root.style.setProperty('--f', c); viewer.setColor(c); syncTools(); }
 $('views').onclick = e => { const v = e.target.dataset?.v; if (v) { pad(); viewer.view(v); } };
 $('fit').onclick = () => viewer.fitFlat();
+$('next').onclick = () => sample(true);
 $('spin').onclick = () => { viewer.setSpin(!viewer.spin); syncTools(); };
 $('wire').onclick = () => { viewer.setWire(!viewer.wire); syncTools(); };
 $('info').onclick = () => { prefs.details = $('details').hidden; $('details').hidden = !prefs.details; save(); syncTools(); pad(); viewer.refit(); };
@@ -420,7 +422,7 @@ async function removeAll() {
   await store.del(files.map(f => f.id)); files.forEach(f => drop(f.id)); await reload(); close();
 }
 const drop = id => { const t = urls.get(id); if (t) { URL.revokeObjectURL(t.url); urls.delete(id); } };
-function close() { token++; current = null; model = null; body.classList.remove('open', 'big'); viewer.clear(); $('name').textContent = $('dims').textContent = ''; document.title = 'MeshPeek'; if (!desktop && !files.length) sample(false); }
+function close() { token++; current = null; model = null; body.classList.remove('open', 'big'); idle(); }
 $('pick').onchange = async e => { const l = [...e.target.files]; e.target.value = ''; await take(l); };
 let depth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
@@ -429,16 +431,14 @@ addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
 addEventListener('dragleave', e => { if (hasFiles(e) && --depth <= 0) { depth = 0; $('drop').hidden = true; } });
 addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; $('drop').hidden = true; take([...e.dataTransfer.files]); });
 
-// przykład na pusty start: skręcony wazon policzony na miejscu
-function sample(move) {
-  const N = 180, H = 90, h = 95, p = [], at = (i, j) => { const a = i / N * 2 * Math.PI, t = j / H, r = (24 + 9 * Math.sin(t * 3.6 + .5)) * (1 + .075 * Math.cos(9 * a + t * 5)); return [r * Math.cos(a), r * Math.sin(a), t * h]; };
-  const tri = (a, b, c) => p.push(...a, ...b, ...c);
-  for (let i = 0; i < N; i++) {
-    for (let j = 0; j < H; j++) { const a = at(i, j), b = at(i + 1, j), c = at(i + 1, j + 1), d = at(i, j + 1); tri(a, b, c); tri(a, c, d); }
-    tri([0, 0, 0], at(i + 1, 0), at(i, 0)); tri([0, 0, h], at(i, H), at(i + 1, H));
-  }
-  const positions = new Float32Array(p);
-  open({ id: 'sample', sample: true, name: 'Przykładowy wazon', ext: 'stl', size: 0, model: { positions, groups: [{ color: null, start: 0, count: p.length / 3 }], objects: [], plates: [], meta: {}, ...measure(positions) } }, move);
+// losowy przykład po kliknięciu
+function sample(move) { open(randomSample(), move); }
+// nic nie jest wybrane: podpowiedź zamiast modelu
+function idle() {
+  viewer.clear(); $('name').textContent = $('dims').textContent = ''; document.title = 'MeshPeek';
+  if (!desktop) { $('msg').textContent = files.length ? 'Kliknij plik, żeby na niego zerknąć.' : 'Tu pojawi się podgląd.'; return; }
+  const b = el('button', { textContent: 'Pokaż przykład' }); b.onclick = () => sample(true);
+  $('msg').replaceChildren(el('span', { textContent: 'Kliknij plik, żeby na niego zerknąć.\nSpacja powiększa, strzałki przeskakują dalej.' }), b);
 }
 
 /* ---------- start ---------- */
@@ -454,8 +454,8 @@ function sample(move) {
   if (desktop) {
     new EventSource('api/live'); // dzięki temu program wie, że okno jeszcze żyje
     places = s.places; drives = s.drives;
-    $('msg').textContent = 'Kliknij plik, żeby na niego zerknąć.\nSpacja powiększa, strzałki przeskakują dalej.';
+    idle();
     if (s.open) { await go(s.dir); const f = files.find(x => x.path.toLowerCase() === s.open.toLowerCase()); if (f) { open(f); document.querySelector('#grid [aria-selected=true]')?.scrollIntoView({ block: 'center' }); } }
     else { await go(prefs.dir || places[0]?.path || '', false); if (!prefs.dir && places[0]) await go(places[0].path); }
-  } else { await reload(); if (files.length) { if (innerWidth > 720) open(shown[0], false); } else sample(false); }
+  } else { await reload(); if (files.length && innerWidth > 720) open(shown[0], false); else idle(); }
 })().catch(e => ($('msg').textContent = e.message));

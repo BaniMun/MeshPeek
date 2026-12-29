@@ -63,3 +63,12 @@ test('Miniatura ma kolory z pliku i przezroczyste tło', async () => {
   assert.equal(t.tint, false); assert.equal(t.pixels[3], 0); assert.ok(t.pixels.some((v, i) => i % 4 === 3 && v > 0));
 });
 test('ZIP czyta polskie nazwy', async () => assert.deepEqual(readZip(await zip({ 'Żółte pudełko.stl': 'x' })).names, ['Żółte pudełko.stl']));
+test('Przykłady: nigdy dwa razy ten sam pod rząd, każdy ma sensowną geometrię', async () => {
+  const { randomSample } = await import('../web/samples.js'); const seen = new Set(); let last = '';
+  for (let i = 0; i < 80; i++) {
+    const s = randomSample(); assert.notEqual(s.name, last); last = s.name; seen.add(s.name);
+    if (s.ext === 'svg') continue;
+    assert.ok(s.model.positions.every(Number.isFinite), s.name); assert.ok(s.model.volume > 500 && s.model.size.every(v => v > 2 && v < 200), s.name);
+  }
+  assert.equal(seen.size, 7);
+});

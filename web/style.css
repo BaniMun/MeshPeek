@@ -97,7 +97,7 @@ footer button{min-height:32px;font-size:13px}
 .title p{margin:5px 0 0;font-size:16px;font-weight:600;color:var(--accent2)}
 [data-mode=flat] .title{color:#000}[data-mode=flat] .title p{color:#b8420f}
 #back{display:none}
-.msg{line-height:1.6;white-space:pre-line;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:18px;pointer-events:none;gap:14px}.msg:empty{display:none}
+.msg{line-height:1.6;white-space:pre-line;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px;font-size:18px;pointer-events:none;gap:14px}.msg:empty{display:none}.msg button{pointer-events:auto;justify-self:center}
 .msg::first-line{font-weight:600}
 .bottom{position:absolute;inset:auto 0 0;padding:14px;display:grid;gap:10px;pointer-events:none}
 .bottom>*{pointer-events:auto}

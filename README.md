@@ -5,7 +5,7 @@
 Podgląd plików do druku 3D: **STL, 3MF i SVG**. Widzisz, co jest w pliku, bez otwierania slicera.
 Narzędzie od [Forged In Layers](https://forgedinlayers.beastland-prints.workers.dev/).
 
-- **Windows 11:** pobierz `MeshPeek.exe` z [Releases](https://github.com/BaniMun/MeshPeek/releases/latest). Jeden plik, bez instalacji.
+- **Windows 11:** [pobierz MeshPeek.exe](https://banimun.github.io/MeshPeek/MeshPeek.exe). Jeden plik, bez instalacji.
 - **iPhone, iPad i reszta:** otwórz [banimun.github.io/MeshPeek](https://banimun.github.io/MeshPeek/). Pliki zostają w pamięci przeglądarki i nigdzie nie są wysyłane.
 
 ![MeshPeek na Windows](obrazki/windows.png)
@@ -38,7 +38,7 @@ node --test tests/silnik.test.mjs
 ```
 
 Potrzebne jest Go 1.26 lub nowsze. Poza Windows użyj `./zbuduj.sh`.
-Każdy tag `v…` sam buduje program i dokłada go do Releases, a zmiana w `web/` odświeża stronę.
+Każda zmiana na `main` sama buduje program i wystawia go razem ze stroną. Tag `v…` dokłada go też do Releases.
 
 - `web/` to cała aplikacja: `engine.js` czyta pliki i rysuje miniatury, `viewer.js` pokazuje model, `app.js` to lista i przyciski.
 - `main.go` i `okno_windows.go` to okno programu i dostęp do dysku.
